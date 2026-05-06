@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+/* ====== Custom Theme ====== */
+@theme {
+  --color-brand-50: #FFF8F0;
+  --color-brand-100: #FFEDD5;
+  --color-brand-200: #FED7AA;
+  --color-brand-300: #FDBA74;
+  --color-brand-400: #FB923C;
+  --color-brand-500: #F97316;
+  --color-brand-600: #EA580C;
+  --color-brand-700: #C2410C;
+  --color-brand-800: #9A3412;
+  --color-brand-900: #7C2D12;
+
+  --color-surface-50: #FAFAF5;
+  --color-surface-100: #F5F5EE;
+  --color-surface-200: #E8E8DF;
+  --color-surface-300: #D4D4C8;
+
+  --color-ink-950: #0F0F0F;
+  --color-ink-900: #1A1A1A;
+  --color-ink-700: #3D3D3D;
+  --color-ink-500: #6B6B6B;
+  --color-ink-300: #9E9E9E;
+  --color-ink-100: #D4D4D4;
+
+  --font-sans: "DM Sans", system-ui, sans-serif;
+}
+
+/* ====== Base Styles ====== */
+* {
+  border-color: var(--color-surface-200);
+}
+
+body {
+  min-height: 100vh;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+}
+
+/* ====== Component Classes ====== */
+.btn-primary {
+  background-color: var(--color-brand-600);
+  color: white;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  transition: background-color 150ms;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.btn-primary:hover {
+  background-color: var(--color-brand-700);
+}
+.btn-primary:active {
+  background-color: var(--color-brand-800);
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--color-surface-100);
+  color: var(--color-ink-700);
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-surface-300);
+  transition: background-color 150ms;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.btn-secondary:hover {
+  background-color: var(--color-surface-200);
+}
+.btn-secondary:active {
+  background-color: var(--color-surface-300);
+}
+
+.btn-danger {
+  background-color: #DC2626;
+  color: white;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  transition: background-color 150ms;
+  border: none;
+  cursor: pointer;
+  font-size: 0.875rem;
+}
+.btn-danger:hover {
+  background-color: #B91C1C;
+}
+
+.input-field {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-surface-300);
+  background: white;
+  color: var(--color-ink-900);
+  font-size: 0.875rem;
+  transition: border-color 150ms, box-shadow 150ms;
+  outline: none;
+}
+.input-field::placeholder {
+  color: var(--color-ink-300);
+}
+.input-field:focus {
+  border-color: var(--color-brand-500);
+  box-shadow: 0 0 0 3px var(--color-brand-100);
+}
+
+.card {
+  background: white;
+  border-radius: 1rem;
+  border: 1px solid var(--color-surface-200);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+}
+
+/* ====== Animations ====== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.4s ease-out forwards;
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.7; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2s ease-in-out infinite;
+}

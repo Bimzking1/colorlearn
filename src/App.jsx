@@ -25,8 +25,13 @@ export default function App() {
           />
         </Routes>
       </main>
-      <footer className="border-t border-surface-200 dark:border-surface-300 py-6 text-center text-sm text-ink-500 dark:text-ink-300 transition-colors">
-        ColorLearn — Helping everyone see colors differently
+      <footer className="border-t border-surface-200 dark:border-surface-300 py-6 text-center transition-colors">
+        <p className="font-medium text-sm text-ink-700 dark:text-brand-400">
+          ColorLearn — Helping everyone see colors differently
+        </p>
+        <p className="mt-1 text-sm font-bold text-brand-600 dark:text-brand-500">
+          © 2026 Paul Bimo. All rights reserved.
+        </p>
       </footer>
     </div>
   )

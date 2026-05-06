@@ -1,6 +1,7 @@
 import { Link, useLocation } from 'react-router-dom'
 import { useAuth } from './../context/AuthContext'
 import DarkModeToggle from './DarkModeToggle'
+import Logo from "./../images/logo.webp";
 
 export default function Navbar() {
   const { user, signOut } = useAuth()
@@ -10,9 +11,20 @@ export default function Navbar() {
   return (
     <nav className="border-b border-surface-200 bg-surface-50/80 dark:bg-surface-100/80 backdrop-blur-sm sticky top-0 z-50 transition-colors duration-200">
       <div className="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between">
+
         {/* Logo */}
-        <Link to="/" className="text-xl font-bold tracking-tight text-ink-900 dark:text-ink-50 transition-colors">
-          <span className="text-brand-600">Color</span>Learn
+        <Link
+          to="/"
+          className="flex items-center gap-0 text-xl font-bold tracking-tight text-ink-900 dark:text-ink-50 transition-colors"
+        >
+          <img
+            src={Logo}
+            alt="ColorLearn logo"
+            className="h-6 w-6 object-contain"
+          />
+          <span>
+            <span className="text-brand-600">Color</span>Learn
+          </span>
         </Link>
 
         {/* Nav Links */}

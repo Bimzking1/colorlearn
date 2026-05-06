@@ -8,7 +8,7 @@ export default function AnswerResult({ quiz, color, selectedAnswer, images }) {
       {/* Correct / Incorrect Badge */}
       <div className="text-center mb-8">
         {isCorrect ? (
-          <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 font-bold text-lg px-6 py-3 rounded-xl border border-green-200">
+          <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 font-bold text-lg px-6 py-3 rounded-xl border border-green-200 dark:bg-green-900/20 dark:text-green-400 dark:border-green-800">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
               <path
                 fillRule="evenodd"
@@ -19,7 +19,7 @@ export default function AnswerResult({ quiz, color, selectedAnswer, images }) {
             Correct! Well done.
           </div>
         ) : (
-          <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 font-bold text-lg px-6 py-3 rounded-xl border border-red-200">
+          <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 font-bold text-lg px-6 py-3 rounded-xl border border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800">
             <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor">
               <path
                 fillRule="evenodd"
@@ -58,7 +58,7 @@ export default function AnswerResult({ quiz, color, selectedAnswer, images }) {
 
             {/* Show what user answered if wrong */}
             {!isCorrect && (
-              <p className="text-sm text-ink-500 mb-3 bg-surface-50 px-3 py-2 rounded-lg border border-surface-200">
+              <p className="text-sm text-ink-500 mb-3 bg-surface-50 dark:bg-surface-100 px-3 py-2 rounded-lg border border-surface-200 dark:border-surface-300">
                 Your answer: <span className="font-semibold text-ink-700">{selectedAnswer}</span>
               </p>
             )}

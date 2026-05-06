@@ -25,7 +25,7 @@ export default function App() {
           />
         </Routes>
       </main>
-      <footer className="border-t border-surface-200 py-6 text-center text-sm text-ink-500">
+      <footer className="border-t border-surface-200 dark:border-surface-300 py-6 text-center text-sm text-ink-500 dark:text-ink-300 transition-colors">
         ColorLearn — Helping everyone see colors differently
       </footer>
     </div>

@@ -48,7 +48,7 @@ export default function AdminLogin() {
         {/* Form */}
         <form onSubmit={handleSubmit} className="card p-6 space-y-4">
           {error && (
-            <div className="bg-red-50 text-red-700 text-sm px-4 py-3 rounded-xl border border-red-200">
+            <div className="bg-red-50 text-red-700 text-sm px-4 py-3 rounded-xl border border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800">
               {error}
             </div>
           )}

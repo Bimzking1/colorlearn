@@ -82,7 +82,7 @@ export default function ResultPage() {
   if (error) {
     return (
       <div className="text-center py-24 px-6 animate-fade-in-up">
-        <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 font-medium px-6 py-3 rounded-xl border border-red-200 mb-6">
+        <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 font-medium px-6 py-3 rounded-xl border border-red-200 dark:bg-red-900/20 dark:text-red-400 dark:border-red-800 mb-6">
           {error}
         </div>
         <br />

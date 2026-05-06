@@ -97,7 +97,7 @@ export default function QuizPage() {
       {/* Error State */}
       {error && !loading && (
         <div className="text-center py-24 animate-fade-in-up">
-          <div className="inline-flex items-start gap-2 bg-amber-50 text-amber-700 font-medium px-6 py-4 rounded-xl border border-amber-200 mb-6 text-left max-w-md">
+          <div className="inline-flex items-start gap-2 bg-amber-50 text-amber-700 font-medium px-6 py-4 rounded-xl border border-amber-200 dark:bg-amber-900/20 dark:text-amber-400 dark:border-amber-800 mb-6 text-left max-w-md">
             <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" className="shrink-0 mt-0.5">
               <path
                 fillRule="evenodd"

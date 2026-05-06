@@ -145,15 +145,15 @@ export default function AdminDashboard() {
       </div>
 
       {/* Tab Bar */}
-      <div className="flex gap-1 mb-8 bg-surface-100 p-1 rounded-xl w-fit">
+      <div className="flex gap-1 mb-8 bg-surface-100 dark:bg-surface-200 p-1 rounded-xl w-fit">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActiveTab(tab.id)}
             className={`text-sm font-medium px-5 py-2.5 rounded-lg transition-all duration-150 ${
               activeTab === tab.id
-                ? 'bg-white text-ink-900 shadow-sm'
-                : 'text-ink-500 hover:text-ink-700'
+                ? 'bg-white dark:bg-surface-300 text-ink-900 dark:text-ink-50 shadow-sm'
+                : 'text-ink-500 dark:text-ink-300 hover:text-ink-700 dark:hover:text-ink-50'
             }`}
           >
             {tab.label}
@@ -299,19 +299,11 @@ export default function AdminDashboard() {
             </p>
 
             {colors.length === 0 ? (
-              <p className="text-sm text-ink-500 bg-surface-50 px-4 py-3 rounded-lg border border-surface-200">
+              <p className="text-sm text-ink-500 dark:text-ink-300 bg-surface-100 dark:bg-surface-200 px-4 py-3 rounded-lg border border-surface-200 dark:border-surface-300">
                 Add at least one color before uploading images.
               </p>
             ) : (
-              <ImageUploader colorId={colors[0].id} onUploaded={fetchAll} />
-            )}
-
-            {colors.length > 1 && (
-              <p className="text-xs text-ink-300 mt-3">
-                Tip: The image will be linked to <strong>{colors[0].name}</strong>.
-                You can change which color gets the upload by reordering colors (the first one is used).
-                For more control, you can edit the database directly.
-              </p>
+              <ImageUploader colors={colors} onUploaded={fetchAll} />
             )}
           </div>
 
@@ -412,7 +404,7 @@ export default function AdminDashboard() {
 function EmptyState({ message }) {
   return (
     <div className="text-center py-16 animate-fade-in-up">
-      <div className="w-16 h-16 rounded-2xl bg-surface-100 flex items-center justify-center mx-auto mb-4">
+      <div className="w-16 h-16 rounded-2xl bg-surface-100 dark:bg-surface-200 flex items-center justify-center mx-auto mb-4">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="text-ink-300">
           <path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
         </svg>

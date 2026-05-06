@@ -29,18 +29,18 @@ export default function Modal({ open, onClose, title, children }) {
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
       {/* Backdrop */}
       <div
-        className="absolute inset-0 bg-ink-950/40 backdrop-blur-sm"
+        className="absolute inset-0 bg-ink-950/40 dark:bg-black/25 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
       {/* Panel */}
-      <div className="relative bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden animate-fade-in-up">
+      <div className="relative bg-white dark:bg-surface-100 rounded-2xl shadow-xl max-w-lg w-full overflow-hidden animate-fade-in-up transition-colors duration-200">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b border-surface-200">
-          <h2 className="text-lg font-bold text-ink-900">{title}</h2>
+        <div className="flex items-center justify-between px-6 py-4 border-b border-surface-200 dark:border-surface-300">
+          <h2 className="text-lg font-bold text-ink-900 dark:text-ink-50">{title}</h2>
           <button
             onClick={onClose}
-            className="w-8 h-8 flex items-center justify-center rounded-lg text-ink-500 hover:text-ink-900 hover:bg-surface-100 transition-colors"
+            className="w-8 h-8 flex items-center justify-center rounded-lg text-ink-500 dark:text-ink-300 hover:text-ink-900 dark:hover:text-ink-50 hover:bg-surface-100 dark:hover:bg-surface-200 transition-colors"
             aria-label="Close dialog"
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">

@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 import { supabase } from '../lib/supabase'
 import QuizQuestion from '../components/QuizQuestion'
-import ScoreBoard, { resetScore } from '../components/ScoreBoard'
+import ScoreBoard, { resetScore, updateScore, GAME_KEYS } from '../components/ScoreBoard'
 
 export default function QuizPage() {
   const [quiz, setQuiz] = useState(null)
@@ -64,10 +64,10 @@ export default function QuizPage() {
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-10">
-      {/* Score Board */}
+      {/* Score Board — Color Guess only */}
       <div className="flex justify-center mb-10">
         <div className="card px-8 py-4">
-          <ScoreBoard />
+          <ScoreBoard gameKey={GAME_KEYS.colorGuess} />
         </div>
       </div>
 
@@ -78,7 +78,7 @@ export default function QuizPage() {
             {totalCount} question{totalCount !== 1 ? 's' : ''} available
           </span>
           <button
-            onClick={() => { resetScore() }}
+            onClick={() => { resetScore(GAME_KEYS.colorGuess) }}
             className="ml-3 text-xs text-ink-300 hover:text-red-500 underline underline-offset-2 transition-colors"
           >
             Reset score

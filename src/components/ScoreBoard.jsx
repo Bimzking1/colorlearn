@@ -3,23 +3,30 @@
 
 import { useState, useEffect } from 'react'
 
-const STORAGE_KEY = 'colorlearn_score'
+// Named keys for each game — import these wherever you call updateScore / resetScore
+export const GAME_KEYS = {
+  colorGuess: 'colorlearn_score_color_guess',
+  guessOhm:   'colorlearn_score_guess_ohm',
+  composeOhm: 'colorlearn_score_compose_ohm',
+}
 
-function getScore() {
+const EMPTY_SCORE = () => ({ total: 0, correct: 0, streak: 0, bestStreak: 0, xp: 0 })
+
+function getScore(gameKey) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY)
+    const raw = localStorage.getItem(gameKey)
     if (raw) return JSON.parse(raw)
   } catch { /* ignore */ }
-  return { total: 0, correct: 0, streak: 0, bestStreak: 0, xp: 0 }
+  return EMPTY_SCORE()
 }
 
-function saveScore(score) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(score))
+function saveScore(gameKey, score) {
+  localStorage.setItem(gameKey, JSON.stringify(score))
 }
 
-/** Call this after an answer to update the score. Returns new score. */
-export function updateScore(wasCorrect) {
-  const score = getScore()
+/** Call this after an answer to update the score for a specific game. Returns new score. */
+export function updateScore(wasCorrect, gameKey) {
+  const score = getScore(gameKey)
   score.total += 1
   if (wasCorrect) {
     score.correct += 1
@@ -33,24 +40,37 @@ export function updateScore(wasCorrect) {
     score.streak = 0
     score.xp += 2 // Participation XP
   }
-  saveScore(score)
+  saveScore(gameKey, score)
   return score
 }
 
-export function resetScore() {
-  localStorage.removeItem(STORAGE_KEY)
+/**
+ * Reset score for a specific game (pass gameKey), or reset ALL games (pass no argument).
+ */
+export function resetScore(gameKey) {
+  if (gameKey) {
+    localStorage.removeItem(gameKey)
+  } else {
+    Object.values(GAME_KEYS).forEach(k => localStorage.removeItem(k))
+  }
 }
 
-export default function ScoreBoard() {
-  const [score, setScore] = useState(getScore)
+/** Returns the current score object for a given gameKey (read-only snapshot). */
+export function getGameScore(gameKey) {
+  return getScore(gameKey)
+}
+
+export default function ScoreBoard({ gameKey }) {
+  const [score, setScore] = useState(() => getScore(gameKey))
 
   // Re-read from localStorage periodically (cross-component sync)
   useEffect(() => {
+    setScore(getScore(gameKey))
     const interval = setInterval(() => {
-      setScore(getScore())
+      setScore(getScore(gameKey))
     }, 500)
     return () => clearInterval(interval)
-  }, [])
+  }, [gameKey])
 
   const accuracy = score.total > 0 ? Math.round((score.correct / score.total) * 100) : 0
 

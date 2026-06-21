@@ -4,7 +4,7 @@ import { useState, useEffect } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import AnswerResult from '../components/AnswerResult'
-import { updateScore } from '../components/ScoreBoard'
+import { updateScore, GAME_KEYS } from '../components/ScoreBoard'
 
 export default function ResultPage() {
   const [searchParams] = useSearchParams()
@@ -56,7 +56,7 @@ export default function ResultPage() {
         setImages(imagesData || [])
 
         // Update the score
-        updateScore(selectedAnswer === quizData.correct_answer)
+        updateScore(selectedAnswer === quizData.correct_answer, GAME_KEYS.colorGuess)
       } catch (err) {
         console.error(err)
         setError('Failed to load result. Please try again.')

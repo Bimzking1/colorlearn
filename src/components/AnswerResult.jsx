@@ -97,7 +97,7 @@ export default function AnswerResult({ quiz, color, selectedAnswer, images }) {
 
       {/* Next Question */}
       <div className="text-center">
-        <Link to="/" className="btn-primary inline-block text-base px-8 py-3.5">
+        <Link to="/quiz" className="btn-primary inline-block text-base px-8 py-3.5">
           Next Question
         </Link>
       </div>

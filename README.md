@@ -6,6 +6,9 @@ An accessible, gamified web app that helps color-blind users learn and associate
 
 ## 🖼️ Preview
 
+### Home Page
+![Quiz Interface](./src/images/colearn4.png)
+
 ### Quiz Interface
 ![Quiz Interface](./src/images/colearn1.png)
 
@@ -14,6 +17,15 @@ An accessible, gamified web app that helps color-blind users learn and associate
 
 ### Quiz Controls by Admin
 ![Result Page Dark Mode](./src/images/colearn3.png)
+
+### Guess the Ohm Game
+![Quiz Interface](./src/images/colearn5.png)
+
+### Compose the Ohm Game
+![Quiz Interface](./src/images/colearn6.png)
+
+### Resistor Guidance
+![Quiz Interface](./src/images/colearn7.png)
 
 ---
 
